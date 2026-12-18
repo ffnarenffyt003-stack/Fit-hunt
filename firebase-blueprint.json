@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Hunter User Profile",
+      "description": "Authenticated hunter profile, nutrition targets, streak, and RPG progression state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "hunterName": { "type": "string", "description": "Display nickname (2..40 chars)" },
+        "email": { "type": "string", "description": "Account email (optional, <= 120 chars)" },
+        "age": { "type": "integer", "description": "Age in years (13..95)" },
+        "sex": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "heightCm": { "type": "number", "description": "Height in cm (110..240)" },
+        "currentWeightKg": { "type": "number", "description": "Current weight in kg (30..250)" },
+        "targetWeightKg": { "type": "number", "description": "Target weight in kg (30..250)" },
+        "experienceLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "primaryGoal": { "type": "string", "enum": ["BUILD_MUSCLE_LOSE_FAT", "FAT_LOSS", "MUSCLE_GAIN", "STRENGTH_ENDURANCE"] },
+        "activityLevel": { "type": "string", "enum": ["SEDENTARY", "LIGHT", "MODERATE", "VERY_ACTIVE"] },
+        "gymAvailable": { "type": "boolean" },
+        "trainingDaysPerWeek": { "type": "integer" },
+        "dietaryPreference": { "type": "string", "enum": ["NON_VEGETARIAN", "VEGETARIAN", "EGGETARIAN", "VEGAN"] },
+        "allergies": { "type": "string", "description": "Optional allergy notes (<= 200 chars)" },
+        "preferredUnits": { "type": "string", "enum": ["METRIC", "IMPERIAL"] },
+        "bmr": { "type": "integer" },
+        "tdee": { "type": "integer" },
+        "calorieTarget": { "type": "integer" },
+        "proteinTargetG": { "type": "integer" },
+        "carbTargetG": { "type": "integer" },
+        "fatTargetG": { "type": "integer" },
+        "waterTargetMl": { "type": "integer" },
+        "totalXp": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "lastActiveDateKey": { "type": "string" },
+        "activeTitle": { "type": "string" },
+        "avatarIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "hunterName", "age", "sex", "heightCm", "currentWeightKg", "targetWeightKg",
+        "experienceLevel", "primaryGoal", "activityLevel", "gymAvailable", "trainingDaysPerWeek",
+        "dietaryPreference", "preferredUnits", "bmr", "tdee", "calorieTarget", "proteinTargetG",
+        "carbTargetG", "fatTargetG", "waterTargetMl", "totalXp", "currentStreak", "bestStreak",
+        "lastActiveDateKey", "activeTitle", "avatarIndex", "createdAt", "updatedAt"
+      ]
+    },
+    "FoodEntry": {
+      "title": "Food Diary Entry",
+      "description": "Logged food item with macros and optional AI estimate badge (excludes local file URIs).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "foodName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "servingSize": { "type": "string" },
+        "mealCategory": { "type": "string" },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "notes": { "type": "string" },
+        "aiEstimate": { "type": "boolean" },
+        "confidenceLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "syncId", "dateKey", "foodName", "quantity", "servingSize", "mealCategory",
+        "calories", "proteinG", "carbsG", "fatG", "aiEstimate", "createdAt", "updatedAt"
+      ]
+    },
+    "SavedFood": {
+      "title": "Saved Custom Food or Recipe",
+      "description": "User-saved food item or custom multi-ingredient recipe.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "name": { "type": "string" },
+        "defaultServingSize": { "type": "string" },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "categoryHint": { "type": "string" },
+        "indianFood": { "type": "boolean" },
+        "customFood": { "type": "boolean" },
+        "savedMeal": { "type": "boolean" },
+        "recipeIngredients": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "syncId", "name", "defaultServingSize", "calories", "proteinG", "carbsG", "fatG",
+        "categoryHint", "indianFood", "customFood", "savedMeal", "createdAt", "updatedAt"
+      ]
+    },
+    "WaterLog": {
+      "title": "Water Intake Log",
+      "description": "Hydration log in milliliters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "amountMl": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "syncId", "dateKey", "amountMl", "createdAt", "updatedAt"]
+    },
+    "WorkoutRoutine": {
+      "title": "Workout Routine",
+      "description": "Saved or AI-generated workout routine with bounded exercise list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "name": { "type": "string" },
+        "focusArea": { "type": "string" },
+        "estimatedMinutes": { "type": "integer" },
+        "difficulty": { "type": "string" },
+        "aiGenerated": { "type": "boolean" },
+        "exercises": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "syncId", "name", "focusArea", "estimatedMinutes", "difficulty", "aiGenerated", "exercises", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "Completed Workout Session",
+      "description": "Completed workout summary with duration, sets, volume, and PR count.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "routineName": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "totalSetsCompleted": { "type": "integer" },
+        "totalVolumeKg": { "type": "number" },
+        "estimatedCaloriesBurned": { "type": "integer" },
+        "prsBrokenCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "completedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "syncId", "dateKey", "routineName", "durationMinutes", "totalSetsCompleted",
+        "totalVolumeKg", "estimatedCaloriesBurned", "prsBrokenCount", "completedAtMs", "createdAt", "updatedAt"
+      ]
+    },
+    "ActivityRecord": {
+      "title": "Activity & Cardio Record",
+      "description": "Logged movement/cardio session for expenditure breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "activityType": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "intensity": { "type": "string" },
+        "steps": { "type": "integer" },
+        "estimatedCaloriesBurned": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "syncId", "dateKey", "activityType", "durationMinutes", "intensity", "steps", "estimatedCaloriesBurned", "createdAt", "updatedAt"]
+    },
+    "BodyMeasurement": {
+      "title": "Body Measurement",
+      "description": "Body weight, BMI, and circumference tracking entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "bmi": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "armCm": { "type": "number" },
+        "thighCm": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "syncId", "dateKey", "weightKg", "bmi", "createdAt", "updatedAt"]
+    },
+    "XpTransaction": {
+      "title": "XP Transaction",
+      "description": "Idempotent RPG XP reward ledger record keyed by actionKey.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actionKey": { "type": "string" },
+        "amount": { "type": "integer" },
+        "reason": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actionKey", "amount", "reason", "dateKey", "createdAt", "updatedAt"]
+    },
+    "Quest": {
+      "title": "Daily or Weekly Quest",
+      "description": "Active daily quest or weekly boss challenge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "periodKey": { "type": "string" },
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "xpReward": { "type": "integer" },
+        "targetValue": { "type": "integer" },
+        "currentValue": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "weekly": { "type": "boolean" },
+        "expiresAtLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "periodKey", "code", "title", "description", "difficulty",
+        "xpReward", "targetValue", "currentValue", "completed", "weekly",
+        "expiresAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "Achievement": {
+      "title": "Hunter Achievement",
+      "description": "Unlockable badge and equippable title.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "achievementCode": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "titleReward": { "type": "string" },
+        "xpBonus": { "type": "integer" },
+        "unlocked": { "type": "boolean" },
+        "unlockedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "achievementCode", "title", "description", "titleReward", "xpBonus", "unlocked", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's Hunter AI profile and RPG status."
+    },
+    "/users/{userId}/foodEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/FoodEntry" },
+      "description": "User's synced food diary entries."
+    },
+    "/users/{userId}/savedFoods/{foodId}": {
+      "schema": { "$ref": "#/entities/SavedFood" },
+      "description": "User's custom saved foods and multi-ingredient recipes."
+    },
+    "/users/{userId}/waterLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "User's hydration logs."
+    },
+    "/users/{userId}/workoutRoutines/{routineId}": {
+      "schema": { "$ref": "#/entities/WorkoutRoutine" },
+      "description": "User's custom and AI-generated workout routines."
+    },
+    "/users/{userId}/workoutSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "User's completed workout sessions."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityRecord" },
+      "description": "User's cardio and movement activity records."
+    },
+    "/users/{userId}/measurements/{measurementId}": {
+      "schema": { "$ref": "#/entities/BodyMeasurement" },
+      "description": "User's body weight and circumference history."
+    },
+    "/users/{userId}/xpTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/XpTransaction" },
+      "description": "Idempotent XP reward ledger entries."
+    },
+    "/users/{userId}/quests/{questId}": {
+      "schema": { "$ref": "#/entities/Quest" },
+      "description": "Daily quests and weekly boss challenges."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Unlocked achievements and titles."
+    }
+  }
+}

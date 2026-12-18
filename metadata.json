@@ -1,0 +1,6 @@
+{
+  "name": "HUNTER AI",
+  "description": "Anime RPG fitness, AI nutrition, workout tracker, and body transformation app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
